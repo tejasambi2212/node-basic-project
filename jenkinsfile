@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+    tools {
+        nodejs 'NodeJS'
+    }
+
+    stages {
+        stage('Clean the workspace') {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage('Git checkout') {
+            steps {
+                checkout scmGit(
+                    branches: [[name: '*/master']],
+                    extensions: [],
+                    userRemoteConfigs: [[
+                        url: 'https://github.com/DevopsWorking/Only-NodeJs-code'
+                    ]]
+                )
+            }
+        }
+        stage('Docker build')
+            steps{
+                
+            }
+    }
+}
